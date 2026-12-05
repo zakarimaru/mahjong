@@ -19,47 +19,94 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:50}
 #top{background:var(--bar);padding:8px 14px;display:flex;justify-content:space-between;font-size:14px;font-weight:600}
-#area{flex:1;display:grid;place-items:center;min-height:0}
+#hud{display:none;position:relative;background:var(--bar);padding:0 14px 8px;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}
+#hud #cmb{color:#ffb300}
+.pp{position:absolute;left:14px;top:-2px;font-size:15px;font-weight:800;color:#ffe27a;pointer-events:none;animation:up .9s ease-out forwards}
+@keyframes up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-22px)}}
+body[data-mode="s"] #hud{display:flex}
+#area{flex:1;display:grid;place-items:center;min-height:0;padding:0 env(safe-area-inset-left,0px) 0 env(safe-area-inset-right,0px)}
 #board{position:relative}
-.t{position:absolute;box-sizing:border-box;border-radius:6px;background:linear-gradient(145deg,#fffdf4,#efe6c8);box-shadow:1px 1px 0 #cdbd8d,2px 2px 0 #b3a273,3px 3px 5px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer}
+.t{position:absolute;box-sizing:border-box;border-radius:max(3px,calc(var(--big)*.3));background:linear-gradient(145deg,#fffdf4,#efe6c8);box-shadow:1px 1px 0 #cdbd8d,2px 2px 0 #b3a273,3px 3px 5px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer}
 .t b{font-size:var(--big);font-weight:700}.t i{font-style:normal;font-size:var(--sm);font-weight:700}
 .t.x{filter:brightness(.72);cursor:default}
 .t.sel{background:#ffe27a!important;box-shadow:0 0 0 3px #ffb300,2px 2px 5px rgba(0,0,0,.5)}
 .t.sel *{color:#222!important}
 .t.hint{animation:p .5s 3}
 @keyframes p{50%{background:#9be7ff;box-shadow:0 0 0 3px #00b7ff}}
+body.mm .t:not(.x){box-shadow:0 0 0 2px #ffb300,2px 2px 0 #b3a273,3px 3px 5px rgba(0,0,0,.4)}
 .c{color:#c4262e}.b{color:#1d7a3a}.p{color:#1b4fa0}.w{color:#222}.d0{color:#c4262e}.d1{color:#1d7a3a}.d2{color:#1b4fa0}.fl{color:#a13a8c}
-[data-skin="1"] .t{background:linear-gradient(145deg,#37b085,#17694b);box-shadow:1px 1px 0 #0f4d36,2px 2px 0 #0b3a29,3px 3px 5px rgba(0,0,0,.45)}
-[data-skin="1"] .c{color:#ffe08a}[data-skin="1"] .b{color:#e4fff0}[data-skin="1"] .p{color:#c4e8ff}[data-skin="1"] .w{color:#fff}[data-skin="1"] .d0{color:#ffb4b4}[data-skin="1"] .d1{color:#d2ffd2}[data-skin="1"] .d2{color:#d6e4ff}[data-skin="1"] .fl{color:#ffd0f2}
-[data-skin="2"] .t{background:linear-gradient(145deg,#2b2e45,#14151f);box-shadow:1px 1px 0 #0a0b12,2px 2px 0 #05060a,3px 3px 5px rgba(0,0,0,.6)}
-[data-skin="2"] .c,[data-skin="2"] .d0{color:#ff6b81}[data-skin="2"] .b,[data-skin="2"] .d1{color:#4cd964}[data-skin="2"] .p,[data-skin="2"] .d2{color:#4aa3ff}[data-skin="2"] .w{color:#eee}[data-skin="2"] .fl{color:#d58bff}
-#bar{background:var(--bar);display:flex;gap:8px;padding:10px 12px}
+/* tile set 2: Animals & Flowers (emoji faces; bonus groups are tinted because any tile of the same tint matches) */
+#board[data-set="1"] .t b{font-size:calc(var(--big)*1.3);font-weight:400}
+.t.bf{background:linear-gradient(145deg,#fff3f6,#f6cfdc)}
+.t.bg{background:linear-gradient(145deg,#f3fff3,#cfe9cf)}
+#bar{background:var(--bar);display:flex;gap:6px;padding:8px 8px}
 button{font:inherit}
-#bar button,.mb{flex:1;background:var(--btn);color:#fff;border:0;border-radius:12px;padding:12px 0;font-size:15px;font-weight:600}
+#bar button{flex:1;min-width:0;background:var(--btn);color:#fff;border:0;border-radius:12px;padding:7px 0 6px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+#bar button b{font-size:19px;font-weight:400;line-height:1.1}
+#bar button em{display:none;font-style:normal;font-size:10px;opacity:.9;height:12px}
+body[data-mode="s"] #bar em{display:block}
+#bar button.lock{opacity:.4}
+#bar button.on{background:#b36b00;box-shadow:0 0 0 3px #ffb300 inset}
+.mb{flex:1;background:var(--btn);color:#fff;border:0;border-radius:12px;padding:12px 0;font-size:15px;font-weight:600}
 button:active{filter:brightness(.8)}
 #msg{position:fixed;left:50%;top:15%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;text-align:center;max-width:80vw}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:70}
 .ov>div{background:var(--bar);padding:18px;border-radius:18px;text-align:center;max-width:94vw;max-height:92vh;overflow:auto;box-sizing:border-box}
 #win>div{font-size:22px;font-weight:700;padding:28px 34px}
+#wd{font-size:16px;font-weight:600;line-height:1.6;margin-top:8px}
 h2{margin:0 0 10px;font-size:20px}h3{margin:14px 0 8px;font-size:14px;opacity:.8}
 #lays{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-#lays button,#skins button{background:rgba(255,255,255,.08);color:var(--fg);border:2px solid transparent;border-radius:12px;padding:6px;font-size:12px;font-weight:600}
-#lays button.on,#skins button.on{border-color:#ffb300;background:rgba(255,179,0,.18)}
+#lays button,#sets button,#modes button{background:rgba(255,255,255,.08);color:var(--fg);border:2px solid transparent;border-radius:12px;padding:6px;font-size:12px;font-weight:600}
+#lays button.on,#sets button.on,#modes button.on{border-color:#ffb300;background:rgba(255,179,0,.18)}
 #lays canvas{display:block;margin:0 auto 4px}
-#skins{display:flex;gap:8px}#skins button{flex:1;padding:10px 0;font-size:14px}
-.row{display:flex;gap:8px;margin-top:14px}
+#modes,#sets{display:flex;gap:8px}
+#modes button{flex:1;padding:10px 0;font-size:15px}
+#sets button{flex:1;padding:10px 4px;font-size:14px}
+#sets small{display:block;margin-top:4px;font-size:15px;font-weight:500;opacity:.9}
+.note{margin:8px 0 0;font-size:12px;opacity:.8;line-height:1.4}
+.card{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:left;font-size:13px;line-height:1.45}
+.card .hd{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.lvbar{display:flex;gap:3px;margin:8px 0}.lvbar i{flex:1;height:7px;border-radius:3px;background:rgba(255,255,255,.18)}.lvbar i.f{background:#ffb300}
+.mr{display:flex;gap:6px;margin-top:6px}
+.mini{flex:1;background:var(--btn);color:#fff;border:0;border-radius:10px;padding:9px 0;font-size:13px;font-weight:600}
+.mini.dim{background:rgba(255,255,255,.14)}
+.row{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:-18px;background:var(--bar);padding-top:8px}
+@media (max-height:500px){
+#bar{padding:5px 8px}#bar button{flex-direction:row;justify-content:center;gap:6px;padding:6px 0;font-size:12px}
+#bar button b{font-size:16px}#bar button em{font-size:11px;height:auto}
+#top{padding:4px 14px}#hud{padding-bottom:4px}
+}
 </style>
 </head>
-<body>
+<body data-mode="c">
 <div id="top"><span id="left">Tiles: 0</span><span id="pairs"></span></div>
+<div id="hud"><span id="bank">⭐ 0</span><span id="cmb"></span><span id="lv">Lv 1</span></div>
 <div id="area"><div id="board"></div></div>
-<div id="bar"><button id="bu">↶ Undo</button><button id="bh">💡 Hint</button><button id="bs">🔀 Shuffle</button><button id="bn">＋ New</button></div>
+<div id="bar">
+<button id="bu"><b>↶</b><span>Undo</span><em></em></button>
+<button id="bh"><b>💡</b><span>Hint</span><em></em></button>
+<button id="bs"><b>🔀</b><span>Shuffle</span><em></em></button>
+<button id="bx"><b>🧲</b><span>Match</span><em></em></button>
+<button id="bn"><b>☰</b><span>Menu</span><em></em></button>
+</div>
 <div id="msg"></div>
-<div id="win" class="ov"><div>🎉 Board cleared!<br><button class="mb" id="bw" style="margin-top:16px;padding:12px 28px">New game</button></div></div>
+<div id="win" class="ov"><div><div id="wt">🎉 Board cleared!</div><div id="wd"></div>
+<div class="row" style="position:static;margin-top:16px"><button class="mb" id="wm">Menu</button><button class="mb" id="bw">New game</button></div></div></div>
 <div id="menu" class="ov"><div style="width:340px">
-<h2>New game</h2><div id="lays"></div>
-<h3>Tile skin</h3><div id="skins"><button data-s="0">Ivory</button><button data-s="1">Jade</button><button data-s="2">Night</button></div>
-<div class="row"><button class="mb" id="mc" style="background:#555">Cancel</button><button class="mb" id="ms">Start</button></div>
+<h2>Menu</h2>
+<div id="modes"><button data-m="c">Classic</button><button data-m="s">⭐ Scored</button></div>
+<div id="pc"><h3>Choose a map</h3><div id="lays"></div></div>
+<div id="ps"><h3>Scored mode</h3><div class="card">
+<div class="hd"><span id="lvt"></span><span id="bk"></span></div>
+<div class="lvbar" id="lvbar"></div>
+<div id="rules"></div>
+<div style="margin-top:10px;font-weight:700">Power points</div>
+<div class="mr"><button class="mini dim" id="pr">Reset</button><button class="mini" id="p5">+500</button><button class="mini" id="p2">+2000</button></div>
+<div class="mr"><button class="mini dim" id="lr">Reset level</button></div>
+</div></div>
+<h3>Tile set</h3><div id="sets"><button data-s="0">Classic<small>萬 ● 東</small></button><button data-s="1">Animals &amp; Flowers<small>🦊 🐘 🌸</small></button></div>
+<p class="note" id="setnote"></p>
+<div class="row"><button class="mb" id="mc" style="background:#555">Cancel</button><button class="mb" id="mr" style="background:#8a6a1f">Resume</button><button class="mb" id="ms">Start</button></div>
 </div></div>
 <script>
 /*LOGIC*/
@@ -119,16 +166,118 @@ function makeItems(n){
   gr.push([[{f:34,v:0},{f:34,v:1}],[{f:34,v:2},{f:34,v:3}]],[[{f:35,v:0},{f:35,v:1}],[{f:35,v:2},{f:35,v:3}]]);
   return shuf(gr).flat().slice(0,n/2).flat();
 }
+
+/* ---- Scored mode logic (pure, no DOM). Classic code above is untouched. ---- */
+const SC={
+  MAXLV:10,        // levels; +1 per cleared scored map
+  COOLDOWN:2,      // a map can return at the earliest as the 3rd game after it (2 other games in between)
+  BASE:8,PER_LV:2, // points per match = (BASE+PER_LV*level) x combo
+  MAXMULT:5,WINDOW:8000, // combo: matches within 8s of each other, x1..x5
+  WIN:100,         // clear bonus = WIN x level
+  COST:{hint:80,undo:150,shuffle:400,match:300} // power points each power-up costs
+};
+/* Layout difficulty 0..1 (index = LAYOUTS index). Measured by bot playouts (random + greedy bot win rates):
+   Turtle,Pyramid,Cross,Diamond,Twin Peaks,Staircase,Castle,Heart,Hourglass,Towers */
+const LDIFF=[.62,.69,.32,0,.26,1,.73,.34,.07,.11];
+const levelOf=w=>Math.min(SC.MAXLV,1+Math.max(0,w|0));
+const levelT=lv=>(lv-1)/(SC.MAXLV-1);
+/* Random map for this level: harder maps get likelier as the level rises; the last COOLDOWN maps are excluded. */
+function pickLayout(lv,recent,rnd=Math.random){
+  const t=levelT(lv),ban=new Set(recent.slice(0,SC.COOLDOWN));
+  const c=LAYOUTS.map((_,i)=>i).filter(i=>!ban.has(i));
+  const w=c.map(i=>Math.exp(-((((LDIFF[i]??.5)-t)/.28)**2))+.04);
+  let r=rnd()*w.reduce((a,b)=>a+b),j=0;
+  for(;j<c.length-1;j++){r-=w[j];if(r<0)break}
+  return c[j];
+}
+const pairPoints=(lv,streak)=>(SC.BASE+SC.PER_LV*lv)*Math.min(SC.MAXMULT,Math.max(1,streak));
+const nextStreak=(prev,dt)=>prev>0&&dt<=SC.WINDOW?prev+1:1;
+/* Bot playouts: how often does careless random play clear this deal? (low = full of dead-end traps = harder) */
+function simPrep(pos){
+  const n=pos.length,idx=new Map();pos.forEach((p,i)=>idx.set(k(...p),i));
+  const above=[],left=[],right=[],below=[],sideL=[],sideR=[];
+  for(let i=0;i<n;i++){below.push([]);sideL.push([]);sideR.push([])}
+  pos.forEach(([x,y,z],i)=>{
+    const a=[],l=[],r=[];
+    for(let p=-1;p<2;p++)for(let q=-1;q<2;q++){const o=idx.get(k(x+p,y+q,z+1));if(o!==undefined)a.push(o)}
+    for(let q=-1;q<2;q++){const o=idx.get(k(x-2,y+q,z));if(o!==undefined)l.push(o);const e=idx.get(k(x+2,y+q,z));if(e!==undefined)r.push(e)}
+    above.push(a);left.push(l);right.push(r);
+    a.forEach(o=>below[o].push(i));l.forEach(o=>sideR[o].push(i));r.forEach(o=>sideL[o].push(i));
+  });
+  return {n,above,left,right,below,sideL,sideR};
+}
+function simWin(P,faces,M){
+  const {n}=P;let wins=0;
+  for(let m=0;m<M;m++){
+    const alive=new Uint8Array(n).fill(1),ca=P.above.map(a=>a.length),cl=P.left.map(a=>a.length),cr=P.right.map(a=>a.length);
+    let left=n;
+    while(left>0){
+      const fr=[];for(let i=0;i<n;i++)if(alive[i]&&!ca[i]&&(!cl[i]||!cr[i]))fr.push(i);
+      const mv=[];for(let a=0;a<fr.length;a++)for(let b=a+1;b<fr.length;b++)if(faces[fr[a]]===faces[fr[b]])mv.push([fr[a],fr[b]]);
+      if(!mv.length)break;
+      mv[Math.random()*mv.length|0].forEach(t=>{alive[t]=0;left--;P.below[t].forEach(q=>ca[q]--);P.sideR[t].forEach(q=>cl[q]--);P.sideL[t].forEach(q=>cr[q]--)});
+    }
+    if(!left)wins++;
+  }
+  return wins/M;
+}
+/* Deal a solvable board whose bot-win-rate is closest to this level's target (L1 ~90% ... L10 ~8%). */
+function dealFor(id,lv,budget=300){
+  const pos=getPos(id),P=simPrep(pos),target=.9-.82*levelT(lv),t0=Date.now();let best=null;
+  for(let c=0;c<16;c++){
+    const o=plan(pos);if(!o)continue;
+    const T=pos.map(p=>({x:p[0],y:p[1],z:p[2],f:0,v:0,a:true}));
+    assign(o,makeItems(pos.length),T);
+    const p=simWin(P,T.map(t=>t.f),24),d=Math.abs(p-target);
+    if(!best||d<best.d)best={pos,T,order:o,p,d};
+    if(d<.04||(c>=3&&Date.now()-t0>budget))break;
+  }
+  return best;
+}
+/* "Match" power-up: for the tapped free tile i, find its twin among the BLOCKED tiles.
+   If several, take the one whose removal frees the most tiles (ties: highest layer). -1 = no blocked twin. */
+function matchTwin(T,i){
+  const S=new Set(T.filter(t=>t.a).map(t=>k(t.x,t.y,t.z)));
+  const free=(t,Sx)=>isFree(t.x,t.y,t.z,Sx);
+  const cand=[];T.forEach((t,j)=>{if(j!==i&&t.a&&t.f===T[i].f&&!free(t,S))cand.push(j)});
+  if(!cand.length)return -1;
+  const cnt=Sx=>T.reduce((s,t)=>s+(t.a&&Sx.has(k(t.x,t.y,t.z))&&free(t,Sx)?1:0),0);
+  let best=-1,bs=-1e9;
+  cand.forEach(j=>{
+    const S2=new Set(S);S2.delete(k(T[i].x,T[i].y,T[i].z));S2.delete(k(T[j].x,T[j].y,T[j].z));
+    const sc=cnt(S2)*10+T[j].z;
+    if(sc>bs){bs=sc;best=j}
+  });
+  return best;
+}
 /*ENDLOGIC*/
-const KEY='mj-save-v2',PK='mj-prefs',R=1.3;
-let POS=[],T=[],hist=[],sel=-1,els=[],fr=[],LW=30,LH=16,lay=0,skin=0,pickL=0;
+const KEY='mj-save-v2',SKEY='mj-save-sc',MKEY='mj-sc-meta',PK='mj-prefs',R0=1.3,RMAX=1.55,D3=.3;
+let POS=[],T=[],hist=[],sel=-1,els=[],fr=[],lay=0,cLay=0,pickL=0,pickM='c';
+let mode='c',tset=0,bank=0,wins=0,recent=[],gain=0,streak=0,lastM=0,matchMode=false,busy=false,won=false,comboT;
 const $=id=>document.getElementById(id);
 
+/* ---- tile sets ---- */
+const AN=['🐘','🦒','🐊','🐍','🐢','🦀','🐙','🐠','🐳','🦈','🦋','🐝','🐞','🦉','🐧','🦆','🦜','🦊','🐼','🦁','🐷','🐄','🐇','🐒','🦔','🐌','🐫','🦓','🦇','🐬','🐸','🐴','🦂','🦅'];
+const FLW=['🌸','🌹','🌷','🌻'],PLT=['🌵','🌴','🍀','🍄'];
+const faceAn=(f,v)=>f<34?[AN[f],'','an']:f==34?[FLW[v],'','bf']:[PLT[v],'','bg'];
+const SETS=[{f:face},{f:faceAn}];
+
 function newGame(id){
-  lay=id;POS=getPos(id);
+  mode='c';document.body.dataset.mode='c';
+  lay=cLay=id;POS=getPos(id);
   T=POS.map(p=>({x:p[0],y:p[1],z:p[2],f:0,v:0,a:true}));
   assign(plan(POS),makeItems(POS.length),T);
-  hist=[];sel=-1;build();refresh();save();
+  hist=[];sel=-1;gain=0;streak=0;won=false;matchMode=false;busy=false;
+  show();save();
+}
+function newScored(){
+  const lv=levelOf(wins);let d=null,id;
+  for(let tr=0;tr<4&&!d;tr++){id=pickLayout(lv,recent);d=dealFor(id,lv)}
+  if(!d)return toast('Could not deal a map, try again');
+  recent.unshift(id);recent.length=Math.min(recent.length,6);
+  mode='s';document.body.dataset.mode='s';
+  lay=id;POS=d.pos;T=d.T;hist=[];sel=-1;gain=0;streak=0;lastM=0;won=false;matchMode=false;busy=false;
+  saveMeta();show();save();
 }
 function face(f,v){
   if(f<9)return['一二三四五六七八九'[f],'萬','c'];
@@ -138,26 +287,33 @@ function face(f,v){
   if(f<34)return['中發白'[f-31],'','d'+(f-31)];
   return f==34?['梅蘭菊竹'[v],'花','fl']:['春夏秋冬'[v],'季','fl'];
 }
+function paint(d,t){const[a,b,c]=SETS[tset].f(t.f,t.v);d.className='t '+c;d.innerHTML='<b>'+a+'</b>'+(b?'<i>'+b+'</i>':'')}
+function show(){updHud();build();refresh();savePrefs()}
 function build(){
-  const B=$('board');B.innerHTML='';els=[];
-  LW=Math.max(...POS.map(p=>p[0]))+2;LH=Math.max(...POS.map(p=>p[1]))+2;
+  const B=$('board');B.innerHTML='';els=[];B.dataset.set=tset;
   T.map((_,i)=>i).sort((a,b)=>T[a].z-T[b].z).forEach(i=>{
-    const t=T[i],[a,b,c]=face(t.f,t.v),d=document.createElement('div');
-    d.className='t '+c;d.innerHTML='<b>'+a+'</b>'+(b?'<i>'+b+'</i>':'');
-    d.style.zIndex=t.z;d.onclick=()=>tap(i);B.appendChild(d);els[i]=d;
+    const d=document.createElement('div');paint(d,T[i]);
+    d.style.zIndex=T[i].z;d.onclick=()=>tap(i);B.appendChild(d);els[i]=d;
   });
   layout();
 }
+/* Always upright (never rotated). Tile width is set by the screen width; tile height stretches (1.3..1.55x)
+   into spare vertical room. Extents include the 3D layer offset, so the board is exactly centred. */
 function layout(){
-  const A=$('area'),aw=A.clientWidth-14,ah=A.clientHeight-14;
-  const uL=Math.min(aw/LW,ah/(LH*R)),uP=Math.min(aw/LH,ah/(LW*R)),rot=uP>uL,U=Math.min(rot?uP:uL,26)*.97;
-  const B=$('board'),dd=Math.max(2,U*.3);
-  B.style.width=(rot?LH:LW)*U+'px';B.style.height=(rot?LW:LH)*U*R+'px';
-  B.style.setProperty('--big',(U*2*.55)+'px');B.style.setProperty('--sm',(U*2*.3)+'px');
+  if(!T.length||!els.length)return;
+  const A=$('area'),cs=getComputedStyle(A);
+  const aw=A.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-10,ah=A.clientHeight-10;
+  const ex=R=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;
+    for(const t of T){const l=t.x-D3*t.z,tp=t.y*R-D3*t.z;a=Math.min(a,l);b=Math.max(b,l+2);c=Math.min(c,tp);d=Math.max(d,tp+2*R)}
+    return{a,c,w:b-a,h:d-c}};
+  const e0=ex(R0),U=Math.min(aw/e0.w,ah/e0.h,28);
+  let R=R0;for(let r=RMAX;r>R0+.001;r-=.05){if(ex(r).h*U<=ah){R=r;break}}
+  const e=ex(R),B=$('board');
+  B.style.width=e.w*U+'px';B.style.height=e.h*U+'px';
+  B.style.setProperty('--big',(2*U*.66)+'px');B.style.setProperty('--sm',(2*U*.34)+'px');
   T.forEach((t,i)=>{
-    const e=els[i],sx=rot?t.y:t.x,sy=rot?t.x:t.y;
-    e.style.width=2*U+'px';e.style.height=2*U*R+'px';
-    e.style.left=(sx*U-t.z*dd)+'px';e.style.top=(sy*U*R-t.z*dd)+'px';
+    const el=els[i];el.style.width=2*U+'px';el.style.height=2*U*R+'px';
+    el.style.left=(t.x-D3*t.z-e.a)*U+'px';el.style.top=(t.y*R-D3*t.z-e.c)*U+'px';
   });
 }
 function refresh(){
@@ -169,43 +325,144 @@ function refresh(){
   });
   let pairs=0;Object.values(byF).forEach(a=>{pairs+=a.length*(a.length-1)/2});
   $('left').textContent='Tiles: '+left+' · '+LAYOUTS[lay].n;$('pairs').textContent='Pairs: '+pairs;
-  if(!left){$('win').style.display='grid';return}
-  if(!pairs)toast('No moves left. Tap Shuffle (stays solvable).');
+  if(!left){onWin();return}
+  if(!pairs)toast(mode==='s'?
+    (bank>=SC.COST.shuffle?'No moves left. Shuffle ('+SC.COST.shuffle+' ⭐) keeps it solvable.':
+     bank>=SC.COST.undo?'No moves left. Undo costs '+SC.COST.undo+' ⭐ — or start a new map from Menu.':
+     'No moves left and not enough ⭐ — Menu → Start deals a new map.'):
+    'No moves left. Tap Shuffle (stays solvable).');
 }
 function tap(i){
-  const t=T[i];if(!t.a||!fr.includes(i))return;
+  if(busy||won)return;
+  const t=T[i];if(!t.a)return;
+  if(matchMode)return tapMatch(i);
+  if(!fr.includes(i))return;
   if(sel===i)sel=-1;
   else if(sel<0)sel=i;
-  else if(T[sel].f===t.f){T[sel].a=t.a=false;hist.push([sel,i]);sel=-1}
+  else if(T[sel].f===t.f){doRemove(sel,i);return}
   else sel=i;
   refresh();save();
 }
-function undo(){const h=hist.pop();if(!h)return toast('Nothing to undo');h.forEach(i=>T[i].a=true);sel=-1;refresh();save()}
+function doRemove(a,b){T[a].a=T[b].a=false;hist.push([a,b]);sel=-1;award();refresh();save()}
+
+/* ---- scored mode: points, power-ups ---- */
+function award(){
+  if(mode!=='s')return;
+  const now=Date.now();streak=nextStreak(streak,now-lastM);lastM=now;
+  const p=pairPoints(levelOf(wins),streak);bank+=p;gain+=p;saveMeta();pop('+'+p);updHud();
+  clearTimeout(comboT);comboT=setTimeout(()=>{streak=0;updHud()},SC.WINDOW);
+}
+function pop(txt){const e=document.createElement('span');e.className='pp';e.textContent=txt;$('hud').appendChild(e);setTimeout(()=>e.remove(),900)}
+function afford(key){
+  if(mode!=='s')return true;const c=SC.COST[key];if(bank>=c)return true;
+  toast('🔒 '+key[0].toUpperCase()+key.slice(1)+' needs '+c+' ⭐ (you have '+bank+')');return false;
+}
+function charge(key){if(mode==='s'){bank-=SC.COST[key];saveMeta();updHud()}}
+function updHud(){
+  if(mode==='s'){
+    $('bank').textContent='⭐ '+bank.toLocaleString();$('lv').textContent='Lv '+levelOf(wins);
+    $('cmb').textContent=streak>1?'🔥 ×'+Math.min(streak,SC.MAXMULT):'';
+  }
+  [['bu','undo'],['bh','hint'],['bs','shuffle'],['bx','match']].forEach(([id,key])=>{
+    const b=$(id),c=SC.COST[key];b.classList.toggle('lock',mode==='s'&&bank<c);b.querySelector('em').textContent='⭐'+c;
+  });
+  $('bx').classList.toggle('on',matchMode);document.body.classList.toggle('mm',matchMode);
+}
+function cancelMatch(){if(matchMode){matchMode=false;updHud()}}
+function onWin(){
+  if(won)return;won=true;
+  if(mode==='s'){
+    const lv=levelOf(wins),bonus=SC.WIN*lv;bank+=bonus;wins++;saveMeta();try{localStorage.removeItem(SKEY)}catch(e){}
+    $('wt').textContent='🎉 Map cleared!';
+    $('wd').innerHTML='Matches <b>+'+gain+'</b> ⭐<br>Clear bonus <b>+'+bonus+'</b> ⭐<br>Total ⭐ '+bank.toLocaleString()+
+      (levelOf(wins)>lv?'<br>🔺 Level up → Lv '+levelOf(wins):lv===SC.MAXLV?'<br>Max level':'');
+    $('bw').textContent='Next map';$('wm').style.display='';
+  }else{
+    $('wt').textContent='🎉 Board cleared!';$('wd').innerHTML='';$('bw').textContent='New game';$('wm').style.display='none';
+  }
+  updHud();$('win').style.display='grid';
+}
+function undo(){
+  if(busy||won)return;
+  if(!hist.length)return toast('Nothing to undo');
+  if(!afford('undo'))return;
+  matchMode=false;streak=0;charge('undo');updHud();
+  hist.pop().forEach(i=>T[i].a=true);sel=-1;refresh();save();
+}
 function hint(){
-  for(const i of fr)for(const j of fr)if(i<j&&T[i].f===T[j].f){els[i].classList.add('hint');els[j].classList.add('hint');return}
+  if(busy||won)return;
+  for(const i of fr)for(const j of fr)if(i<j&&T[i].f===T[j].f){
+    if(!afford('hint'))return;
+    matchMode=false;charge('hint');updHud();
+    els[i].classList.add('hint');els[j].classList.add('hint');return;
+  }
   toast('No moves left. Tap Shuffle.');
 }
 function shuffleLeft(){
+  if(busy||won)return;
   const idx=T.map((_,i)=>i).filter(i=>T[i].a);if(!idx.length)return;
+  if(!afford('shuffle'))return;
   const o=plan(idx.map(i=>[T[i].x,T[i].y,T[i].z]));
   if(!o)return toast('Could not reshuffle, try again');
   const tiles=idx.map(i=>T[i]);
   assign(o,tiles.map(t=>({f:t.f,v:t.v})),tiles);
+  matchMode=false;streak=0;charge('shuffle');updHud();
   hist=[];sel=-1;build();refresh();save();toast('Reshuffled, still solvable');
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({l:lay,t:T.map(t=>[t.f,t.v,t.a?1:0]),h:hist}))}catch(e){}}
-function savePrefs(){try{localStorage.setItem(PK,JSON.stringify({l:lay,s:skin}))}catch(e){}}
-function load(){
+/* Match power-up: tap it, then tap a selectable tile; its twin is found among the blocked tiles and both are removed. */
+function matchPower(){
+  if(busy||won)return;
+  if(matchMode){matchMode=false;updHud();return}
+  if(!afford('match'))return;
+  sel=-1;matchMode=true;refresh();updHud();
+  toast('🧲 Tap a selectable tile — its blocked twin is found for you');
+}
+function tapMatch(i){
+  if(!fr.includes(i))return toast('Pick a selectable (bright) tile');
+  const j=matchTwin(T,i);
+  if(j<0){matchMode=false;updHud();toast('Its twin is already selectable — match them normally');return}
+  busy=true;matchMode=false;updHud();
+  [i,j].forEach(n=>{els[n].classList.remove('x');els[n].classList.add('sel')});
+  const zj=els[j].style.zIndex;els[j].style.zIndex=99; /* lift the twin so you can see which one was chosen */
+  setTimeout(()=>{els[j].style.zIndex=zj;busy=false;charge('match');doRemove(i,j)},700);
+}
+
+/* ---- persistence ---- */
+const slot=()=>mode==='s'?SKEY:KEY;
+function save(){try{localStorage.setItem(slot(),JSON.stringify({l:lay,t:T.map(t=>[t.f,t.v,t.a?1:0]),h:hist,g:gain}))}catch(e){}}
+function saveMeta(){try{localStorage.setItem(MKEY,JSON.stringify({b:bank,w:wins,r:recent}))}catch(e){}}
+function loadMeta(){
+  try{const m=JSON.parse(localStorage.getItem(MKEY));if(m){bank=Math.max(0,m.b|0);wins=Math.max(0,m.w|0);
+    recent=(Array.isArray(m.r)?m.r:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<LAYOUTS.length).slice(0,6)}}catch(e){}
+}
+function savePrefs(){try{localStorage.setItem(PK,JSON.stringify({l:cLay,ts:tset,m:mode}))}catch(e){}}
+function load(key){
   try{
-    const s=JSON.parse(localStorage.getItem(KEY));if(!s)return false;
-    POS=getPos(s.l);
-    if(s.t.length!==POS.length||s.t.every(t=>!t[2]))return false;
-    lay=s.l;T=POS.map((p,i)=>({x:p[0],y:p[1],z:p[2],f:s.t[i][0],v:s.t[i][1],a:!!s.t[i][2]}));
-    hist=s.h||[];sel=-1;build();refresh();return true;
+    const s=JSON.parse(localStorage.getItem(key));if(!s)return false;
+    const P=getPos(s.l);
+    if(!Array.isArray(s.t)||s.t.length!==P.length||s.t.every(t=>!t[2]))return false;
+    lay=s.l;POS=P;T=P.map((p,i)=>({x:p[0],y:p[1],z:p[2],f:s.t[i][0],v:s.t[i][1],a:!!s.t[i][2]}));
+    hist=s.h||[];gain=s.g|0;streak=0;sel=-1;won=false;matchMode=false;busy=false;
+    return true;
   }catch(e){return false}
 }
-let mt;function toast(m){const e=$('msg');e.textContent=m;e.style.opacity=1;clearTimeout(mt);mt=setTimeout(()=>e.style.opacity=0,2200)}
-function setSkin(s){skin=s;document.body.dataset.skin=s;document.querySelectorAll('#skins button').forEach(b=>b.classList.toggle('on',+b.dataset.s===s));savePrefs()}
+/* enter a mode: fresh=true deals a new game, otherwise resume that mode's saved game (or deal one) */
+function begin(m,fresh){
+  if(m==='s'){
+    mode='s';document.body.dataset.mode='s';
+    if(fresh||!load(SKEY))newScored();else show();
+  }else{
+    mode='c';document.body.dataset.mode='c';
+    if(fresh)newGame(pickL);else if(!load(KEY))newGame(cLay);else show();
+  }
+}
+let mt;function toast(m){const e=$('msg');e.textContent=m;e.style.opacity=1;clearTimeout(mt);mt=setTimeout(()=>e.style.opacity=0,2400)}
+function setTileSet(s){
+  tset=s;$('board').dataset.set=s;els.forEach((e,i)=>paint(e,T[i]));
+  if(T.length)refresh();savePrefs();renderMenu();
+}
+
+/* ---- menu ---- */
 function thumb(id){
   const P=getPos(id),w=Math.max(...P.map(p=>p[0]))+2,h=Math.max(...P.map(p=>p[1]))+2,s=Math.min(110/w,60/h);
   const c=document.createElement('canvas');c.width=110;c.height=60;const g=c.getContext('2d');
@@ -214,24 +471,50 @@ function thumb(id){
     const x=ox+p[0]*s-p[2]*.7,y=oy+p[1]*s-p[2]*.7;g.fillRect(x,y,2*s,2*s);g.strokeRect(x,y,2*s,2*s)});
   return c;
 }
-function openMenu(){
-  pickL=lay;const L=$('lays');L.innerHTML='';
+function buildLays(){
+  const L=$('lays');L.innerHTML='';
   LAYOUTS.forEach((l,i)=>{
     const b=document.createElement('button');b.appendChild(thumb(i));
     b.append(l.n+' · '+getPos(i).length);b.classList.toggle('on',i===pickL);
     b.onclick=()=>{pickL=i;[...L.children].forEach((c,j)=>c.classList.toggle('on',j===i))};L.appendChild(b);
   });
-  $('menu').style.display='grid';
 }
-$('bu').onclick=undo;$('bh').onclick=hint;$('bs').onclick=shuffleLeft;$('bn').onclick=openMenu;
+function hasSave(key){try{const s=JSON.parse(localStorage.getItem(key));return !!(s&&s.t&&s.t.some(t=>t[2]))}catch(e){return false}}
+function renderMenu(){
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===pickM));
+  document.querySelectorAll('#sets button').forEach(b=>b.classList.toggle('on',+b.dataset.s===tset));
+  $('pc').style.display=pickM==='c'?'':'none';$('ps').style.display=pickM==='s'?'':'none';
+  $('setnote').textContent=tset===1?'Pink 🌸 flowers match any other flower, green 🌵 plants match any other plant.':'';
+  if(pickM==='s'){
+    const lv=levelOf(wins);
+    $('lvt').textContent='Level '+lv+' / '+SC.MAXLV;$('bk').textContent='⭐ '+bank.toLocaleString();
+    $('lvbar').innerHTML=Array.from({length:SC.MAXLV},(_,i)=>'<i class="'+(i<lv?'f':'')+'"></i>').join('');
+    const C=SC.COST;
+    $('rules').innerHTML='A random map every game, harder as you clear maps. Matches earn points (×2–×'+SC.MAXMULT+' combo if you match within '+SC.WINDOW/1000+'s). Spend them on power-ups:<br>'+
+      '💡 '+C.hint+' · ↶ '+C.undo+' · 🔀 '+C.shuffle+' · 🧲 '+C.match;
+  }
+  $('mr').style.display=pickM!==mode&&hasSave(pickM==='s'?SKEY:KEY)?'':'none';
+}
+function openMenu(){pickM=mode;pickL=cLay;buildLays();renderMenu();$('menu').style.display='grid'}
+function scoredEdit(f){f();saveMeta();updHud();renderMenu()}
+
+$('bu').onclick=undo;$('bh').onclick=hint;$('bs').onclick=shuffleLeft;$('bx').onclick=matchPower;$('bn').onclick=openMenu;
 $('mc').onclick=()=>$('menu').style.display='none';
-$('ms').onclick=()=>{$('menu').style.display='none';newGame(pickL);savePrefs()};
-$('bw').onclick=()=>{$('win').style.display='none';openMenu()};
-document.querySelectorAll('#skins button').forEach(b=>b.onclick=()=>setSkin(+b.dataset.s));
-addEventListener('resize',()=>{if(T.length)layout()});
-try{const p=JSON.parse(localStorage.getItem(PK));if(p){lay=p.l|0;skin=p.s|0}}catch(e){}
-setSkin(skin);
-if(!load())newGame(lay);
+$('ms').onclick=()=>{$('menu').style.display='none';begin(pickM,true)};
+$('mr').onclick=()=>{$('menu').style.display='none';begin(pickM,false)};
+$('bw').onclick=()=>{$('win').style.display='none';if(mode==='s')begin('s',true);else openMenu()};
+$('wm').onclick=()=>{$('win').style.display='none';openMenu()};
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{pickM=b.dataset.m;renderMenu()});
+document.querySelectorAll('#sets button').forEach(b=>b.onclick=()=>setTileSet(+b.dataset.s));
+$('pr').onclick=()=>scoredEdit(()=>{bank=0;toast('Power points reset')});
+$('p5').onclick=()=>scoredEdit(()=>{bank+=500});
+$('p2').onclick=()=>scoredEdit(()=>{bank+=2000});
+$('lr').onclick=()=>scoredEdit(()=>{wins=0;toast('Level reset to 1')});
+addEventListener('resize',layout);
+try{const p=JSON.parse(localStorage.getItem(PK));if(p){cLay=p.l|0;tset=(p.ts|0)>0&&(p.ts|0)<SETS.length?p.ts|0:0;mode=p.m==='s'?'s':'c'}}catch(e){}
+if(!(cLay>=0&&cLay<LAYOUTS.length))cLay=0;
+pickL=cLay;loadMeta();
+begin(mode,false);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
